@@ -9304,7 +9304,7 @@
             }
           },
           "403": {
-            "description": "`csrf_required` — missing CSRF header, or `anonymous_org_restricted` — a claimable organization cannot set an email",
+            "description": "`csrf_required` — missing CSRF header, `anonymous_org_restricted` — a claimable organization cannot set an email, or `account_pending_deletion` — the organization is scheduled for deletion",
             "content": {
               "application/json": {
                 "schema": {
@@ -9423,11 +9423,15 @@
       "post": {
         "operationId": "confirmEmailChange",
         "summary": "Confirm an email change with the emailed link",
-        "description": "Public — authenticates by the single-use token in the link sent to the new address (valid 24 hours). Makes the new address the account email, marks it verified and signs out every other session. When the request carries a valid session for the same organization, that session is re-issued (`signed_in: true`); otherwise `signed_in` is false.",
+        "description": "Needs the signed-in session of the organization whose change it is (#2900): signed out is 401, and a link for another organization is the same 400 `invalid_token` as an unknown one. Also carries the single-use token from the link sent to the new address (valid 24 hours). Makes the new address the account email, marks it verified, signs out every other session and re-issues this one (`signed_in: true`). `signed_in` is false only when this session was revoked during the confirm.",
         "tags": [
           "Account"
         ],
-        "security": [],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ],
         "parameters": [
           {
             "schema": {
@@ -9465,7 +9469,17 @@
             }
           },
           "400": {
-            "description": "`invalid_token` (unknown or already used) or `expired_token`",
+            "description": "`invalid_token` (unknown, already used, or another organization's link) or `expired_token`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid console session — these endpoints require a console JWT, not an API key.",
             "content": {
               "application/json": {
                 "schema": {
@@ -13361,7 +13375,7 @@
       "post": {
         "operationId": "submitBooking",
         "summary": "Submit a booking",
-        "description": "Public booking submission. No authentication — the slug is the credential. Accepts JSON (returns JSON) or an HTML form (returns an HTML confirmation). Re-validates the chosen slot against live availability, creates a confirmed event, and fires an `event.created` webhook with `booking_page_id`. Submissions are limited per booker email on a page (3 per UTC day), per client network (30 per UTC hour, 200 per day, across all pages) and per page (30 per UTC hour, 100 per day); over a limit returns 429 with `Retry-After`.",
+        "description": "Public booking submission. No authentication — the slug is the credential. Accepts JSON (returns JSON) or an HTML form (returns an HTML confirmation). `start` must be on the slot grid of the page for that day: one of the slots `GET /book/{slug}/slots` lists, or, while it is free, one it lists for that day with no events on the calendar (so a booking made earlier that day does not invalidate a slot listed before it). Any other time, such as 09:15 on a page that offers 09:00 and 09:30, is refused with 409 `slot_unavailable`, even when it is free. Re-validates the chosen slot against live availability, creates a confirmed event, and fires an `event.created` webhook with `booking_page_id`. Submissions are limited per booker email on a page (3 per UTC day), per client network (30 per UTC hour, 200 per day, across all pages) and per page (30 per UTC hour, 100 per day); over a limit returns 429 with `Retry-After`.",
         "tags": [
           "Booking Pages"
         ],
@@ -13411,7 +13425,7 @@
             }
           },
           "404": {
-            "description": "No active booking page with this slug (unknown, inactive, deleted, held, or its calendar belongs to a decommissioned agent)",
+            "description": "No active booking page with this slug (unknown, inactive, deleted, held, its calendar belongs to a decommissioned agent, or its organization is scheduled for deletion)",
             "content": {
               "application/json": {
                 "schema": {
@@ -13421,7 +13435,7 @@
             }
           },
           "409": {
-            "description": "The slot is no longer available or was just taken",
+            "description": "The slot was just taken (`slot_conflict`), or is no longer available or is not one of the listed slots (`slot_unavailable`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -15452,7 +15466,7 @@
             }
           },
           "403": {
-            "description": "Forbidden: operation not permitted (an Agent key), or `anonymous_org_restricted` (a claimable organization cannot create webhook endpoints until it is claimed)",
+            "description": "Forbidden: operation not permitted (an Agent key), `anonymous_org_restricted` (a claimable organization cannot create webhook endpoints until it is claimed), or `account_pending_deletion` (the organization is scheduled for deletion; cancel the deletion to make changes)",
             "content": {
               "application/json": {
                 "schema": {
