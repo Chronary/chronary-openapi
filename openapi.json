@@ -2432,14 +2432,14 @@
             "properties": {
               "used": {
                 "type": "integer",
-                "example": 120
+                "example": 12
               },
               "limit": {
                 "type": [
                   "integer",
                   "null"
                 ],
-                "example": 100,
+                "example": 50,
                 "description": "`null` means unlimited."
               }
             },
@@ -2453,14 +2453,14 @@
             "properties": {
               "used": {
                 "type": "integer",
-                "example": 120
+                "example": 12
               },
               "limit": {
                 "type": [
                   "integer",
                   "null"
                 ],
-                "example": 100,
+                "example": 50,
                 "description": "`null` means unlimited."
               }
             },
@@ -2474,14 +2474,14 @@
             "properties": {
               "used": {
                 "type": "integer",
-                "example": 120
+                "example": 12
               },
               "limit": {
                 "type": [
                   "integer",
                   "null"
                 ],
-                "example": 100,
+                "example": 50,
                 "description": "`null` means unlimited."
               }
             },
@@ -2495,14 +2495,14 @@
             "properties": {
               "used": {
                 "type": "integer",
-                "example": 120
+                "example": 12
               },
               "limit": {
                 "type": [
                   "integer",
                   "null"
                 ],
-                "example": 100,
+                "example": 50,
                 "description": "`null` means unlimited."
               }
             },
@@ -2516,14 +2516,14 @@
             "properties": {
               "used": {
                 "type": "integer",
-                "example": 120
+                "example": 12
               },
               "limit": {
                 "type": [
                   "integer",
                   "null"
                 ],
-                "example": 100,
+                "example": 50,
                 "description": "`null` means unlimited."
               }
             },
@@ -2537,14 +2537,14 @@
             "properties": {
               "used": {
                 "type": "integer",
-                "example": 120
+                "example": 12
               },
               "limit": {
                 "type": [
                   "integer",
                   "null"
                 ],
-                "example": 100,
+                "example": 50,
                 "description": "`null` means unlimited."
               }
             },
@@ -2558,14 +2558,14 @@
             "properties": {
               "used": {
                 "type": "integer",
-                "example": 120
+                "example": 12
               },
               "limit": {
                 "type": [
                   "integer",
                   "null"
                 ],
-                "example": 100,
+                "example": 50,
                 "description": "`null` means unlimited."
               }
             },
@@ -2579,14 +2579,14 @@
             "properties": {
               "used": {
                 "type": "integer",
-                "example": 120
+                "example": 12
               },
               "limit": {
                 "type": [
                   "integer",
                   "null"
                 ],
-                "example": 100,
+                "example": 50,
                 "description": "`null` means unlimited."
               }
             },
@@ -2600,14 +2600,14 @@
             "properties": {
               "used": {
                 "type": "integer",
-                "example": 120
+                "example": 12
               },
               "limit": {
                 "type": [
                   "integer",
                   "null"
                 ],
-                "example": 100,
+                "example": 50,
                 "description": "`null` means unlimited."
               }
             },
@@ -2621,14 +2621,14 @@
             "properties": {
               "used": {
                 "type": "integer",
-                "example": 120
+                "example": 12
               },
               "limit": {
                 "type": [
                   "integer",
                   "null"
                 ],
-                "example": 100,
+                "example": 50,
                 "description": "`null` means unlimited."
               }
             },
@@ -2643,14 +2643,14 @@
             "properties": {
               "used": {
                 "type": "integer",
-                "example": 120
+                "example": 12
               },
               "limit": {
                 "type": [
                   "integer",
                   "null"
                 ],
-                "example": 100,
+                "example": 50,
                 "description": "`null` means unlimited."
               }
             },
@@ -2665,14 +2665,14 @@
             "properties": {
               "used": {
                 "type": "integer",
-                "example": 120
+                "example": 12
               },
               "limit": {
                 "type": [
                   "integer",
                   "null"
                 ],
-                "example": 100,
+                "example": 50,
                 "description": "`null` means unlimited."
               }
             },
@@ -2694,7 +2694,7 @@
                   "integer",
                   "null"
                 ],
-                "example": 50,
+                "example": 10,
                 "description": "Plan cap on active agent-scoped keys. `null` means unlimited (Scale)."
               }
             },
@@ -2795,21 +2795,21 @@
                   "integer",
                   "null"
                 ],
-                "example": 100
+                "example": 50
               },
               "webhook_deliveries": {
                 "type": [
                   "integer",
                   "null"
                 ],
-                "example": 1000
+                "example": 250
               },
               "availability_queries": {
                 "type": [
                   "integer",
                   "null"
                 ],
-                "example": 100
+                "example": 50
               },
               "proposals": {
                 "type": [
